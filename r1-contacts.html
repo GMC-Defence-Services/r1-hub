@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Master Contacts List — ROMEO 1 HUB</title>
+  <style>
+    :root {
+      --bg: #1e1e1e;
+      --surface: #262626;
+      --surface-alt: #1a1a1a;
+      --header-bg: #141414;
+      --border: #363636;
+      --text: #f5f5f5;
+      --muted: #a3a3a3;
+      --accent: #ee001f;
+      --accent-hover: #c9001a;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.45;
+      min-height: 100vh;
+    }
+    .hidden { display: none !important; }
+
+    header {
+      position: sticky; top: 0; z-index: 30;
+      height: 64px; background: var(--header-bg);
+      border-bottom: 1px solid var(--border); padding: 0 16px;
+    }
+    .header-inner {
+      max-width: 1080px; height: 100%; margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--text); }
+    .brand img { height: 30px; width: auto; display: block; }
+    .brand-title { font-size: 13px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
+    .header-actions { display: flex; align-items: center; gap: 8px; }
+    .btn-ghost {
+      color: var(--text); text-decoration: none; background: var(--surface);
+      border: 1px solid var(--border); border-radius: 6px;
+      padding: 7px 11px; font-size: 12px; font-weight: 600; cursor: pointer;
+    }
+    .btn-ghost:hover { background: #303030; }
+
+    main { max-width: 1080px; margin: 0 auto; padding: 20px 16px 48px; }
+
+    #authGate {
+      max-width: 560px; margin: 36px auto; background: var(--surface);
+      border: 1px solid var(--border); border-left: 4px solid var(--accent);
+      border-radius: 10px; padding: 24px 20px; text-align: center;
+    }
+    #authGate h1 { font-size: 19px; margin-bottom: 8px; }
+    #authGate p { font-size: 14px; color: var(--muted); margin-bottom: 18px; }
+
+    .toolbar { display: flex; flex-direction: column; gap: 12px; margin-bottom: 18px; }
+    .toolbar-top {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .toolbar-top h1 { font-size: 20px; font-weight: 700; }
+    .toolbar-btns { display: flex; gap: 8px; flex-wrap: wrap; }
+    .btn-red {
+      background: var(--accent); color: #fff; border: none; border-radius: 6px;
+      padding: 8px 13px; font-size: 12px; font-weight: 700; cursor: pointer;
+    }
+    .btn-red:hover { background: var(--accent-hover); }
+
+    .search-input {
+      width: 100%; background: var(--surface-alt); border: 1px solid var(--border);
+      border-radius: 8px; padding: 11px 14px; font-size: 14px; color: var(--text); outline: none;
+    }
+    .search-input:focus { border-color: var(--accent); }
+
+    .pills { display: flex; gap: 8px; flex-wrap: wrap; }
+    .pill {
+      background: var(--surface); border: 1px solid var(--border); color: var(--muted);
+      border-radius: 999px; padding: 6px 12px; font-size: 12px; font-weight: 600; cursor: pointer;
+    }
+    .pill.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+    .grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-left: 4px solid var(--accent); border-radius: 10px; padding: 16px;
+      display: flex; flex-direction: column; gap: 10px;
+    }
+    .card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+    .card-cat {
+      font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em;
+      color: var(--muted); background: #333; padding: 3px 7px; border-radius: 4px;
+    }
+    .card h2 { font-size: 16px; font-weight: 700; margin-top: 6px; }
+    .card-role { font-size: 12px; color: var(--muted); }
+    .row {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      background: var(--surface-alt); border: 1px solid #2e2e2e; border-radius: 6px; padding: 8px 10px;
+      font-size: 13px;
+    }
+    .row-val { flex: 1; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; word-break: break-all; }
+    .note-box { font-size: 12px; color: var(--muted); background: #202020; padding: 8px 10px; border-radius: 6px; }
+    .actions { display: flex; gap: 8px; flex-wrap: wrap; padding-top: 6px; border-top: 1px solid #303030; }
+    .act-btn {
+      flex: 1; min-width: 72px; text-align: center; text-decoration: none;
+      background: #1b1b1b; color: var(--text); border: 1px solid var(--border);
+      border-radius: 6px; padding: 7px 10px; font-size: 12px; font-weight: 700; cursor: pointer;
+    }
+    .act-btn:hover { background: #2f2f2f; }
+    .act-btn.wa { border-color: #25d366; color: #4ade80; }
+    .mini-btn {
+      background: #2f2f2f; color: var(--text); border: 1px solid #444;
+      border-radius: 4px; padding: 4px 8px; font-size: 11px; font-weight: 600; cursor: pointer;
+    }
+    .mini-btn:hover { background: #3d3d3d; }
+
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.75); z-index: 50;
+      display: flex; align-items: center; justify-content: center; padding: 16px;
+    }
+    .modal {
+      width: 100%; max-width: 480px; background: var(--surface);
+      border: 1px solid var(--border); border-left: 4px solid var(--accent);
+      border-radius: 10px; padding: 20px; display: flex; flex-direction: column; gap: 12px;
+    }
+    .modal label { display: block; font-size: 11px; color: var(--muted); margin-bottom: 4px; text-transform: uppercase; }
+    .modal input, .modal select, .modal textarea {
+      width: 100%; background: var(--surface-alt); border: 1px solid var(--border);
+      border-radius: 6px; padding: 9px 10px; font-size: 14px; color: var(--text);
+    }
+    .modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 4px; }
+    .toast {
+      position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+      background: #141414; border: 1px solid var(--accent); color: #fff;
+      padding: 8px 16px; border-radius: 999px; font-size: 12px; font-weight: 600; z-index: 60;
+    }
+    @media (min-width: 768px) {
+      .grid { grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-inner">
+      <a href="./index.html" class="brand">
+        <img src="./assets/gmc_standard_dark.png" alt="GMC Defence" />
+        <span class="brand-title">Contacts R1</span>
+      </a>
+      <div class="header-actions">
+        <a href="./index.html" class="btn-ghost">← R1 Hub</a>
+        <button id="btnLogout" class="btn-ghost hidden" type="button">Esci</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="authGate" class="hidden">
+      <h1>Accesso Richiesto</h1>
+      <p>Devi effettuare il login da R1-HUB per consultare la Master Contacts List.</p>
+      <a href="./index.html" class="btn-red" style="display:inline-block;text-decoration:none;">Vai al Login R1-HUB</a>
+    </section>
+
+    <section id="appContent" class="hidden">
+      <div class="toolbar">
+        <div class="toolbar-top">
+          <h1>Master Contacts List <span id="countBadge" style="font-size:13px;color:var(--muted);font-weight:500;"></span></h1>
+          <div class="toolbar-btns">
+            <button id="btnExport" class="btn-ghost" type="button">Esporta JSON</button>
+            <button id="btnImport" class="btn-ghost" type="button">Importa JSON</button>
+            <input id="fileImport" type="file" accept=".json,application/json" class="hidden" />
+            <button id="btnNew" class="btn-red" type="button">+ Nuovo</button>
+          </div>
+        </div>
+        <input id="searchInput" class="search-input" type="search" placeholder="Cerca nome, ruolo, telefono, email..." />
+        <div id="categoryPills" class="pills"></div>
+      </div>
+
+      <div id="cardsGrid" class="grid"></div>
+    </section>
+  </main>
+
+  <div id="modalBackdrop" class="modal-backdrop hidden">
+    <div class="modal">
+      <h3 id="modalTitle">Nuovo Contatto</h3>
+      <form id="contactForm">
+        <input type="hidden" id="docId" />
+        <div style="margin-bottom:10px;">
+          <label for="fNome">Nome e Cognome</label>
+          <input id="fNome" required />
+        </div>
+        <div style="margin-bottom:10px;">
+          <label for="fCategoria">Categoria</label>
+          <select id="fCategoria" required>
+            <option>GMC Defence</option>
+            <option>CPO / Sicurezza Principali</option>
+            <option>Staff Residenza</option>
+            <option>Management / PA</option>
+            <option>Fornitori / Manutenzione</option>
+            <option>Altri Contatti</option>
+          </select>
+        </div>
+        <div style="margin-bottom:10px;">
+          <label for="fRuolo">Ruolo</label>
+          <input id="fRuolo" />
+        </div>
+        <div style="margin-bottom:10px;">
+          <label for="fTelefono">Telefono</label>
+          <input id="fTelefono" placeholder="+39..." />
+        </div>
+        <div style="margin-bottom:10px;">
+          <label for="fEmail">Email</label>
+          <input id="fEmail" type="email" />
+        </div>
+        <div style="margin-bottom:10px;">
+          <label for="fNote">Note</label>
+          <textarea id="fNote" rows="2"></textarea>
+        </div>
+        <div class="modal-actions">
+          <button id="btnCancel" class="btn-ghost" type="button">Annulla</button>
+          <button class="btn-red" type="submit">Salva</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
+    import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
+    import {
+      getFirestore, collection, getDocs, addDoc, updateDoc, deleteDoc, doc, serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyCq9ZiemTK1Xfw8VK14Rompuf2iCu_bJcg",
+      authDomain: "gmc-flash-briefing.firebaseapp.com",
+      projectId: "gmc-flash-briefing",
+      storageBucket: "gmc-flash-briefing.firebasestorage.app",
+      messagingSenderId: "978730957450",
+      appId: "1:978730957450:web:7f9a909a0f324a2e848b73",
+      measurementId: "G-MJM4D7C5XN"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+    const COL = "r1_contacts";
+
+    let items = [];
+    let activeCat = "TUTTI";
+
+    const authGate = document.getElementById("authGate");
+    const appContent = document.getElementById("appContent");
+    const btnLogout = document.getElementById("btnLogout");
+    const cardsGrid = document.getElementById("cardsGrid");
+    const searchInput = document.getElementById("searchInput");
+    const categoryPills = document.getElementById("categoryPills");
+    const countBadge = document.getElementById("countBadge");
+    const toast = document.getElementById("toast");
+    const modalBackdrop = document.getElementById("modalBackdrop");
+    const modalTitle = document.getElementById("modalTitle");
+    const contactForm = document.getElementById("contactForm");
+
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.classList.remove("hidden");
+      setTimeout(() => toast.classList.add("hidden"), 2000);
+    }
+
+    function esc(s) {
+      return String(s ?? "")
+        .replace(/&/g, "&")
+        .replace(/</g, "<")
+        .replace(/>/g, ">")
+        .replace(/"/g, """)
+        .replace(/'/g, "'");
+    }
+
+    function waDigits(tel) {
+      return String(tel || "").replace(/[^0-9]/g, "");
+    }
+
+    async function loadData() {
+      const snap = await getDocs(collection(db, COL));
+      items = snap.docs.map(d => ({ id: d.id, ...d.data() }))
+        .sort((a, b) => (a.categoria || "").localeCompare(b.categoria || "") || (a.nome || "").localeCompare(b.nome || ""));
+      renderPills();
+      renderCards();
+    }
+
+    function renderPills() {
+      const cats = ["TUTTI", ...new Set(items.map(i => i.categoria).filter(Boolean))];
+      categoryPills.innerHTML = cats.map(c =>
+        `<button class="pill ${c === activeCat ? "active" : ""}" data-cat="${esc(c)}" type="button">${esc(c)}</button>`
+      ).join("");
+      categoryPills.querySelectorAll(".pill").forEach(btn => {
+        btn.addEventListener("click", () => {
+          activeCat = btn.dataset.cat;
+          renderPills();
+          renderCards();
+        });
+      });
+    }
+
+    function renderCards() {
+      const q = searchInput.value.trim().toLowerCase();
+      const filtered = items.filter(i => {
+        const matchCat = activeCat === "TUTTI" || i.categoria === activeCat;
+        const matchQ = !q || [i.nome, i.ruolo, i.telefono, i.email, i.note, i.categoria].join(" ").toLowerCase().includes(q);
+        return matchCat && matchQ;
+      });
+      countBadge.textContent = `(${filtered.length})`;
+      if (!filtered.length) {
+        cardsGrid.innerHTML = `<div class="card"><p style="color:var(--muted);">Nessun contatto trovato. Usa <b>Importa JSON</b> o <b>+ Nuovo</b>.</p></div>`;
+        return;
+      }
+      cardsGrid.innerHTML = filtered.map(i => {
+        const tel = i.telefono || "";
+        const wa = waDigits(tel);
+        return `
+          <article class="card">
+            <div class="card-head">
+              <div>
+                <span class="card-cat">${esc(i.categoria || "Altri Contatti")}</span>
+                <h2>${esc(i.nome)}</h2>
+                ${i.ruolo ? `<div class="card-role">${esc(i.ruolo)}</div>` : ""}
+              </div>
+              <div style="display:flex;gap:6px;">
+                <button class="mini-btn" data-edit="${esc(i.id)}" type="button">Modifica</button>
+                <button class="mini-btn" data-del="${esc(i.id)}" type="button">Elimina</button>
+              </div>
+            </div>
+            ${tel ? `<div class="row"><span class="row-val">${esc(tel)}</span><button class="mini-btn" data-copy="${esc(tel)}" type="button">Copia</button></div>` : ""}
+            ${i.email ? `<div class="row"><span class="row-val">${esc(i.email)}</span><button class="mini-btn" data-copy="${esc(i.email)}" type="button">Copia</button></div>` : ""}
+            ${i.note ? `<div class="note-box">${esc(i.note)}</div>` : ""}
+            <div class="actions">
+              ${tel ? `<a class="act-btn" href="tel:${esc(tel)}">Chiama</a>` : ""}
+              ${wa.length >= 9 ? `<a class="act-btn wa" href="https://wa.me/${esc(wa)}" target="_blank" rel="noopener noreferrer">WhatsApp</a>` : ""}
+              ${i.email ? `<a class="act-btn" href="mailto:${esc(i.email)}">Email</a>` : ""}
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      cardsGrid.querySelectorAll("[data-copy]").forEach(b => {
+        b.addEventListener("click", async () => {
+          await navigator.clipboard.writeText(b.dataset.copy);
+          showToast("Copiato negli appunti");
+        });
+      });
+      cardsGrid.querySelectorAll("[data-edit]").forEach(b => {
+        b.addEventListener("click", () => openModal(items.find(x => x.id === b.dataset.edit)));
+      });
+      cardsGrid.querySelectorAll("[data-del]").forEach(b => {
+        b.addEventListener("click", async () => {
+          if (!confirm("Eliminare questo contatto?")) return;
+          await deleteDoc(doc(db, COL, b.dataset.del));
+          showToast("Contatto eliminato");
+          loadData();
+        });
+      });
+    }
+
+    function openModal(item = null) {
+      modalTitle.textContent = item ? "Modifica Contatto" : "Nuovo Contatto";
+      document.getElementById("docId").value = item?.id || "";
+      document.getElementById("fNome").value = item?.nome || "";
+      document.getElementById("fCategoria").value = item?.categoria || "GMC Defence";
+      document.getElementById("fRuolo").value = item?.ruolo || "";
+      document.getElementById("fTelefono").value = item?.telefono || "";
+      document.getElementById("fEmail").value = item?.email || "";
+      document.getElementById("fNote").value = item?.note || "";
+      modalBackdrop.classList.remove("hidden");
+    }
+
+    document.getElementById("btnNew").addEventListener("click", () => openModal());
+    document.getElementById("btnCancel").addEventListener("click", () => modalBackdrop.classList.add("hidden"));
+    searchInput.addEventListener("input", renderCards);
+
+    contactForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const id = document.getElementById("docId").value;
+      const payload = {
+        nome: document.getElementById("fNome").value.trim(),
+        categoria: document.getElementById("fCategoria").value,
+        ruolo: document.getElementById("fRuolo").value.trim(),
+        telefono: document.getElementById("fTelefono").value.trim(),
+        email: document.getElementById("fEmail").value.trim(),
+        note: document.getElementById("fNote").value.trim(),
+        updatedAt: serverTimestamp()
+      };
+      if (id) {
+        await updateDoc(doc(db, COL, id), payload);
+        showToast("Contatto aggiornato");
+      } else {
+        await addDoc(collection(db, COL), payload);
+        showToast("Contatto salvato");
+      }
+      modalBackdrop.classList.add("hidden");
+      loadData();
+    });
+
+    document.getElementById("btnExport").addEventListener("click", () => {
+      const clean = items.map(({ id, updatedAt, ...rest }) => rest);
+      const blob = new Blob([JSON.stringify(clean, null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "r1_contacts_export.json";
+      a.click();
+    });
+
+    document.getElementById("btnImport").addEventListener("click", () => {
+      document.getElementById("fileImport").click();
+    });
+    document.getElementById("fileImport").addEventListener("change", async (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      try {
+        const rows = JSON.parse(await file.text());
+        if (!Array.isArray(rows)) throw new Error("JSON non valido");
+        for (const r of rows) {
+          await addDoc(collection(db, COL), { ...r, updatedAt: serverTimestamp() });
+        }
+        showToast(`Importati ${rows.length} contatti`);
+        loadData();
+      } catch (err) {
+        showToast("Errore importazione JSON");
+      }
+      e.target.value = "";
+    });
+
+    onAuthStateChanged(auth, async (user) => {
+      if (user) {
+        authGate.classList.add("hidden");
+        appContent.classList.remove("hidden");
+        btnLogout.classList.remove("hidden");
+        await loadData();
+      } else {
+        authGate.classList.remove("hidden");
+        appContent.classList.add("hidden");
+        btnLogout.classList.add("hidden");
+      }
+    });
+
+    btnLogout.addEventListener("click", () => signOut(auth));
+  </script>
+</body>
+</html>
