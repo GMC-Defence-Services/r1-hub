@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Family Call Signs — ROMEO 1 HUB</title>
+  <style>
+    :root {
+      --bg: #1e1e1e;
+      --surface: #262626;
+      --surface-alt: #1a1a1a;
+      --header-bg: #141414;
+      --border: #363636;
+      --text: #f5f5f5;
+      --muted: #a3a3a3;
+      --accent: #ee001f;
+      --accent-hover: #c9001a;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.45;
+      min-height: 100vh;
+    }
+    .hidden { display: none !important; }
+
+    header {
+      position: sticky; top: 0; z-index: 30;
+      height: 64px; background: var(--header-bg);
+      border-bottom: 1px solid var(--border); padding: 0 16px;
+    }
+    .header-inner {
+      max-width: 1080px; height: 100%; margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--text); }
+    .brand img { height: 30px; width: auto; display: block; }
+    .brand-title { font-size: 13px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
+    .header-actions { display: flex; align-items: center; gap: 8px; }
+    .btn-ghost {
+      color: var(--text); text-decoration: none; background: var(--surface);
+      border: 1px solid var(--border); border-radius: 6px;
+      padding: 7px 11px; font-size: 12px; font-weight: 600; cursor: pointer;
+    }
+    .btn-ghost:hover { background: #303030; }
+
+    main { max-width: 1080px; margin: 0 auto; padding: 20px 16px 48px; }
+
+    #authGate {
+      max-width: 560px; margin: 36px auto; background: var(--surface);
+      border: 1px solid var(--border); border-left: 4px solid var(--accent);
+      border-radius: 10px; padding: 24px 20px; text-align: center;
+    }
+    #authGate h1 { font-size: 19px; margin-bottom: 8px; }
+    #authGate p { font-size: 14px; color: var(--muted); margin-bottom: 18px; }
+
+    .toolbar { display: flex; flex-direction: column; gap: 12px; margin-bottom: 18px; }
+    .toolbar-top {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .toolbar-top h1 { font-size: 20px; font-weight: 700; }
+    .toolbar-btns { display: flex; gap: 8px; flex-wrap: wrap; }
+    .btn-red {
+      background: var(--accent); color: #fff; border: none; border-radius: 6px;
+      padding: 8px 13px; font-size: 12px; font-weight: 700; cursor: pointer;
+    }
+    .btn-red:hover { background: var(--accent-hover); }
+
+    .search-input {
+      width: 100%; background: var(--surface-alt); border: 1px solid var(--border);
+      border-radius: 8px; padding: 11px 14px; font-size: 14px; color: var(--text); outline: none;
+    }
+    .search-input:focus { border-color: var(--accent); }
+
+    .grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-left: 4px solid var(--accent); border-radius: 10px; padding: 16px;
+      display: flex; flex-direction: column; gap: 10px;
+    }
+    .card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+    .callsign-badge {
+      display: inline-block; font-size: 13px; font-weight: 800; letter-spacing: 0.05em;
+      background: var(--accent); color: #fff; padding: 4px 9px; border-radius: 5px;
+    }
+    .card h2 { font-size: 17px; font-weight: 700; margin-top: 8px; }
+    .card-role { font-size: 12px; color: var(--muted); }
+    .info-row {
+      display: flex; gap: 8px; align-items: baseline;
+      background: var(--surface-alt); border: 1px solid #2e2e2e;
+      border-radius: 6px; padding: 8px 10px; font-size: 13px;
+    }
+    .info-label {
+      font-size: 10px; font-weight: 700; color: var(--muted);
+      text-transform: uppercase; min-width: 72px; letter-spacing: 0.04em;
+    }
+    .note-box {
+      font-size: 13px; color: #d4d4d4; background: #202020;
+      padding: 10px 12px; border-radius: 6px; border: 1px solid #303030;
+    }
+    .mini-btn {
+      background: #2f2f2f; color: var(--text); border: 1px solid #444;
+      border-radius: 4px; padding: 4px 8px; font-size: 11px; font-weight: 600; cursor: pointer;
+    }
+    .mini-btn:hover { background: #3d3d3d; }
+
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.75); z-index: 50;
+      display: flex; align-items: center; justify-content: center; padding: 16px;
+    }
+    .modal {
+      width: 100%; max-width: 480px; background: var(--surface);
+      border: 1px solid var(--border); border-left: 4px solid var(--accent);
+      border-radius: 10px; padding: 20px; display: flex; flex-direction: column; gap: 12px;
+    }
+    .modal label { display: block; font-size: 11px; color: var(--muted); margin-bottom: 4px; text-transform: uppercase; }
+    .modal input, .modal textarea {
+      width: 100%; background: var(--surface-alt); border: 1px solid var(--border);
+      border-radius: 6px; padding: 9px 10px; font-size: 14px; color: var(--text);
+    }
+    .modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 4px; }
+    .toast {
+      position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+      background: #141414; border: 1px solid var(--accent); color: #fff;
+      padding: 8px 16px; border-radius: 999px; font-size: 12px; font-weight: 600; z-index: 60;
+    }
+    @media (min-width: 768px) {
+      .grid { grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-inner">
+      <a href="./index.html" class="brand">
+        <img src="./assets/gmc_standard_dark.png" alt="GMC Defence" />
+        <span class="brand-title">Call Signs R1</span>
+      </a>
+      <div class="header-actions">
+        <a href="./index.html" class="btn-ghost">← R1 Hub</a>
+        <button id="btnLogout" class="btn-ghost hidden" type="button">Esci</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="authGate" class="hidden">
+      <h1>Accesso Richiesto</h1>
+      <p>Devi effettuare il login da R1-HUB per consultare i Family Call Signs.</p>
+      <a href="./index.html" class="btn-red" style="display:inline-block;text-decoration:none;">Vai al Login R1-HUB</a>
+    </section>
+
+    <section id="appContent" class="hidden">
+      <div class="toolbar">
+        <div class="toolbar-top">
+          <h1>Family Call Signs <span id="countBadge" style="font-size:13px;color:var(--muted);font-weight:500;"></span></h1>
+          <div class="toolbar-btns">
+            <button id="btnExport" class="btn-ghost" type="button">Esporta JSON</button>
+            <button id="btnImport" class="btn-ghost" type="button">Importa JSON</button>
+            <input id="fileImport" type="file" accept=".json,application/json" class="hidden" />
+            <button id="btnNew" class="btn-red" type="button">+ Nuovo</button>
+          </div>
+        </div>
+        <input id="searchInput" class="search-input" type="search" placeholder="Cerca call sign, nome, security, staff o note..." />
+      </div>
+
+      <div id="cardsGrid" class="grid"></div>
+    </section>
+  </main>
+
+  <div id="modalBackdrop" class="modal-backdrop hidden">
+    <div class="modal">
+      <h3 id="modalTitle">Nuovo Call Sign</h3>
+      <form id="csForm">
+        <input type="hidden" id="docId" />
+        <div style="margin-bottom:10px;">
+          <label for="fCallSign">Call Sign</label>
+          <input id="fCallSign" required placeholder="es. B2, B6 / B6a" />
+        </div>
+        <div style="margin-bottom:10px;">
+          <label for="fName">Full Name / Title</label>
+          <input id="fName" required />
+        </div>
+        <div style="margin-bottom:10px;">
+          <label for="fRole">Role / Relationship</label>
+          <input id="fRole" />
+        </div>
+        <div style="margin-bottom:10px;">
+          <label for="fSecurity">Assigned Security</label>
+          <input id="fSecurity" />
+        </div>
+        <div style="margin-bottom:10px;">
+          <label for="fStaff">Staff</label>
+          <input id="fStaff" />
+        </div>
+        <div style="margin-bottom:10px;">
+          <label for="fNotes">Operational Notes</label>
+          <textarea id="fNotes" rows="3"></textarea>
+        </div>
+        <div class="modal-actions">
+          <button id="btnCancel" class="btn-ghost" type="button">Annulla</button>
+          <button class="btn-red" type="submit">Salva</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
+    import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
+    import {
+      getFirestore, collection, getDocs, addDoc, updateDoc, deleteDoc, doc, serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyCq9ZiemTK1Xfw8VK14Rompuf2iCu_bJcg",
+      authDomain: "gmc-flash-briefing.firebaseapp.com",
+      projectId: "gmc-flash-briefing",
+      storageBucket: "gmc-flash-briefing.firebasestorage.app",
+      messagingSenderId: "978730957450",
+      appId: "1:978730957450:web:7f9a909a0f324a2e848b73",
+      measurementId: "G-MJM4D7C5XN"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+    const COL = "r1_callsigns";
+
+    let items = [];
+
+    const authGate = document.getElementById("authGate");
+    const appContent = document.getElementById("appContent");
+    const btnLogout = document.getElementById("btnLogout");
+    const cardsGrid = document.getElementById("cardsGrid");
+    const searchInput = document.getElementById("searchInput");
+    const countBadge = document.getElementById("countBadge");
+    const toast = document.getElementById("toast");
+    const modalBackdrop = document.getElementById("modalBackdrop");
+    const modalTitle = document.getElementById("modalTitle");
+    const csForm = document.getElementById("csForm");
+
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.classList.remove("hidden");
+      setTimeout(() => toast.classList.add("hidden"), 2000);
+    }
+
+    function esc(s) {
+      return String(s ?? "")
+        .replace(/&/g, "&")
+        .replace(/</g, "<")
+        .replace(/>/g, ">")
+        .replace(/"/g, """)
+        .replace(/'/g, "'");
+    }
+
+    async function loadData() {
+      const snap = await getDocs(collection(db, COL));
+      items = snap.docs.map(d => ({ id: d.id, ...d.data() }))
+        .sort((a, b) => (a.callSign || "ZZZ").localeCompare(b.callSign || "ZZZ"));
+      renderCards();
+    }
+
+    function renderCards() {
+      const q = searchInput.value.trim().toLowerCase();
+      const filtered = items.filter(i =>
+        !q || [i.callSign, i.name, i.role, i.security, i.staff, i.notes].join(" ").toLowerCase().includes(q)
+      );
+      countBadge.textContent = `(${filtered.length})`;
+      if (!filtered.length) {
+        cardsGrid.innerHTML = `<div class="card"><p style="color:var(--muted);">Nessun call sign trovato. Usa <b>Importa JSON</b> o <b>+ Nuovo</b>.</p></div>`;
+        return;
+      }
+      cardsGrid.innerHTML = filtered.map(i => `
+        <article class="card">
+          <div class="card-head">
+            <div>
+              <span class="callsign-badge">${esc(i.callSign || "-")}</span>
+              <h2>${esc(i.name)}</h2>
+              ${i.role ? `<div class="card-role">${esc(i.role)}</div>` : ""}
+            </div>
+            <div style="display:flex;gap:6px;">
+              <button class="mini-btn" data-edit="${esc(i.id)}" type="button">Modifica</button>
+              <button class="mini-btn" data-del="${esc(i.id)}" type="button">Elimina</button>
+            </div>
+          </div>
+          ${i.security ? `<div class="info-row"><span class="info-label">Security</span><span>${esc(i.security)}</span></div>` : ""}
+          ${i.staff ? `<div class="info-row"><span class="info-label">Staff</span><span>${esc(i.staff)}</span></div>` : ""}
+          ${i.notes ? `<div class="note-box">${esc(i.notes)}</div>` : ""}
+        </article>
+      `).join("");
+
+      cardsGrid.querySelectorAll("[data-edit]").forEach(b => {
+        b.addEventListener("click", () => openModal(items.find(x => x.id === b.dataset.edit)));
+      });
+      cardsGrid.querySelectorAll("[data-del]").forEach(b => {
+        b.addEventListener("click", async () => {
+          if (!confirm("Eliminare questo call sign?")) return;
+          await deleteDoc(doc(db, COL, b.dataset.del));
+          showToast("Eliminato");
+          loadData();
+        });
+      });
+    }
+
+    function openModal(item = null) {
+      modalTitle.textContent = item ? "Modifica Call Sign" : "Nuovo Call Sign";
+      document.getElementById("docId").value = item?.id || "";
+      document.getElementById("fCallSign").value = item?.callSign || "";
+      document.getElementById("fName").value = item?.name || "";
+      document.getElementById("fRole").value = item?.role || "";
+      document.getElementById("fSecurity").value = item?.security || "";
+      document.getElementById("fStaff").value = item?.staff || "";
+      document.getElementById("fNotes").value = item?.notes || "";
+      modalBackdrop.classList.remove("hidden");
+    }
+
+    document.getElementById("btnNew").addEventListener("click", () => openModal());
+    document.getElementById("btnCancel").addEventListener("click", () => modalBackdrop.classList.add("hidden"));
+    searchInput.addEventListener("input", renderCards);
+
+    csForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const id = document.getElementById("docId").value;
+      const payload = {
+        callSign: document.getElementById("fCallSign").value.trim(),
+        name: document.getElementById("fName").value.trim(),
+        role: document.getElementById("fRole").value.trim(),
+        security: document.getElementById("fSecurity").value.trim(),
+        staff: document.getElementById("fStaff").value.trim(),
+        notes: document.getElementById("fNotes").value.trim(),
+        updatedAt: serverTimestamp()
+      };
+      if (id) {
+        await updateDoc(doc(db, COL, id), payload);
+        showToast("Call Sign aggiornato");
+      } else {
+        await addDoc(collection(db, COL), payload);
+        showToast("Call Sign salvato");
+      }
+      modalBackdrop.classList.add("hidden");
+      loadData();
+    });
+
+    document.getElementById("btnExport").addEventListener("click", () => {
+      const clean = items.map(({ id, updatedAt, ...rest }) => rest);
+      const blob = new Blob([JSON.stringify(clean, null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "r1_callsigns_export.json";
+      a.click();
+    });
+
+    document.getElementById("btnImport").addEventListener("click", () => {
+      document.getElementById("fileImport").click();
+    });
+    document.getElementById("fileImport").addEventListener("change", async (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      try {
+        const rows = JSON.parse(await file.text());
+        if (!Array.isArray(rows)) throw new Error("JSON non valido");
+        for (const r of rows) {
+          await addDoc(collection(db, COL), { ...r, updatedAt: serverTimestamp() });
+        }
+        showToast(`Importati ${rows.length} call signs`);
+        loadData();
+      } catch (err) {
+        showToast("Errore importazione JSON");
+      }
+      e.target.value = "";
+    });
+
+    onAuthStateChanged(auth, async (user) => {
+      if (user) {
+        authGate.classList.add("hidden");
+        appContent.classList.remove("hidden");
+        btnLogout.classList.remove("hidden");
+        await loadData();
+      } else {
+        authGate.classList.remove("hidden");
+        appContent.classList.add("hidden");
+        btnLogout.classList.add("hidden");
+      }
+    });
+
+    btnLogout.addEventListener("click", () => signOut(auth));
+  </script>
+</body>
+</html>
