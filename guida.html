@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Guida Operativa — R1-HUB</title>
+  <style>
+    :root {
+      --bg: #1e1e1e;
+      --surface: #262626;
+      --border: #333333;
+      --text: #f5f5f5;
+      --muted: #a3a3a3;
+      --accent: #ee001f;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      height: 64px;
+      background: #141414;
+      border-bottom: 1px solid var(--border);
+      padding: 0 16px;
+    }
+    .header-inner {
+      max-width: 1000px;
+      height: 100%;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--text); }
+    .brand img { height: 32px; width: auto; display: block; }
+    .brand-title { font-size: 14px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
+    .back-btn {
+      color: var(--text);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 7px 12px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: var(--surface);
+    }
+    main {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 24px 16px 48px;
+    }
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      border-radius: 10px;
+      padding: 20px;
+    }
+    h1 { font-size: 20px; margin-bottom: 8px; }
+    p { color: var(--muted); font-size: 14px; }
+    @media (min-width: 768px) {
+      h1 { font-size: 22px; }
+      p { font-size: 15px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <a href="./index.html" class="brand">
+        <img src="./assets/gmc_standard_dark.png" alt="GMC Defence" />
+        <span class="brand-title">R1-HUB · Guida</span>
+      </a>
+      <a href="./index.html" class="back-btn">← R1 Hub</a>
+    </div>
+  </header>
+  <main>
+    <section class="panel">
+      <h1>Guida Operativa R1-HUB</h1>
+      <p>Sezione in preparazione. Verrà completata al termine dell'integrazione dei moduli Master Contacts List, Credenziali & Impianti R1 e Family Call Signs.</p>
+    </section>
+  </main>
+</body>
+</html>
