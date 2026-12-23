@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ICE-R1 — Emergenze | ROMEO 1 HUB</title>
+  <style>
+    :root {
+      --bg: #1e1e1e;
+      --surface: #262626;
+      --surface-alt: #1a1a1a;
+      --header-bg: #141414;
+      --border: #363636;
+      --text: #f5f5f5;
+      --muted: #a3a3a3;
+      --accent: #ee001f;
+      --accent-hover: #c9001a;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.45;
+      min-height: 100vh;
+    }
+    .hidden { display: none !important; }
+
+    header {
+      position: sticky; top: 0; z-index: 30;
+      height: 64px; background: var(--header-bg);
+      border-bottom: 1px solid var(--border); padding: 0 16px;
+    }
+    .header-inner {
+      max-width: 1080px; height: 100%; margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--text); }
+    .brand img { height: 30px; width: auto; display: block; }
+    .brand-title { font-size: 13px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
+    .header-actions { display: flex; align-items: center; gap: 8px; }
+    .btn-ghost {
+      color: var(--text); text-decoration: none; background: var(--surface);
+      border: 1px solid var(--border); border-radius: 6px;
+      padding: 7px 11px; font-size: 12px; font-weight: 600; cursor: pointer;
+    }
+    .btn-ghost:hover { background: #303030; }
+
+    main { max-width: 1080px; margin: 0 auto; padding: 20px 16px 48px; }
+
+    #authGate {
+      max-width: 560px; margin: 36px auto; background: var(--surface);
+      border: 1px solid var(--border); border-left: 4px solid var(--accent);
+      border-radius: 10px; padding: 24px 20px; text-align: center;
+    }
+    #authGate h1 { font-size: 19px; margin-bottom: 8px; }
+    #authGate p { font-size: 14px; color: var(--muted); margin-bottom: 18px; }
+    .btn-red {
+      background: var(--accent); color: #fff; border: none; border-radius: 6px;
+      padding: 9px 14px; font-size: 13px; font-weight: 700; cursor: pointer;
+      display: inline-block; text-decoration: none;
+    }
+    .btn-red:hover { background: var(--accent-hover); }
+
+    /* BANNER QUICK CALL */
+    .quick-bar {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 18px;
+    }
+    .q-btn {
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      text-decoration: none; background: var(--accent); color: #fff;
+      border-radius: 8px; padding: 12px 8px; text-align: center;
+      transition: background 0.15s;
+    }
+    .q-btn:hover { background: var(--accent-hover); }
+    .q-btn.alt { background: #2c2c2c; border: 1px solid var(--accent); }
+    .q-btn.alt:hover { background: #383838; }
+    .q-num { font-size: 18px; font-weight: 800; letter-spacing: 0.03em; }
+    .q-label { font-size: 10px; font-weight: 700; text-transform: uppercase; opacity: 0.9; margin-top: 2px; }
+
+    .toolbar { display: flex; flex-direction: column; gap: 12px; margin-bottom: 18px; }
+    .toolbar h1 { font-size: 20px; font-weight: 700; }
+    .pills { display: flex; gap: 8px; flex-wrap: wrap; }
+    .pill {
+      background: var(--surface); border: 1px solid var(--border); color: var(--muted);
+      border-radius: 999px; padding: 6px 12px; font-size: 12px; font-weight: 600; cursor: pointer;
+    }
+    .pill.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+    .grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-left: 4px solid var(--accent); border-radius: 10px; padding: 16px;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
+    }
+    .card-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .badge {
+      font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em;
+      padding: 3px 7px; border-radius: 4px; background: #333; color: #e5e5e5;
+    }
+    .badge-red { background: var(--accent); color: #fff; }
+    .badge-blue { background: #1e3a5f; color: #93c5fd; }
+    .badge-green { background: #14532d; color: #86efac; }
+    .card h2 { font-size: 16px; font-weight: 700; margin-top: 8px; }
+    .meta { font-size: 13px; color: var(--muted); margin-top: 4px; }
+    .meta strong { color: #e5e5e5; }
+    .actions {
+      display: flex; gap: 8px; flex-wrap: wrap; padding-top: 10px; border-top: 1px solid #303030;
+    }
+    .act-btn {
+      flex: 1; min-width: 90px; text-align: center; text-decoration: none;
+      background: #1b1b1b; color: var(--text); border: 1px solid var(--border);
+      border-radius: 6px; padding: 9px 10px; font-size: 12px; font-weight: 700; cursor: pointer;
+    }
+    .act-btn:hover { background: #2f2f2f; }
+    .act-btn.maps { border-color: #3b82f6; color: #93c5fd; }
+    .toast {
+      position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+      background: #141414; border: 1px solid var(--accent); color: #fff;
+      padding: 8px 16px; border-radius: 999px; font-size: 12px; font-weight: 600; z-index: 60;
+    }
+
+    @media (min-width: 768px) {
+      .q-num { font-size: 22px; }
+      .grid { grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-inner">
+      <a href="./index.html" class="brand">
+        <img src="./assets/gmc_standard_dark.png" alt="GMC Defence" />
+        <span class="brand-title">ICE-R1 · Emergenze</span>
+      </a>
+      <div class="header-actions">
+        <a href="./index.html" class="btn-ghost">← R1 Hub</a>
+        <button id="btnLogout" class="btn-ghost hidden" type="button">Esci</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="authGate" class="hidden">
+      <h1>Accesso Richiesto</h1>
+      <p>Devi effettuare il login da R1-HUB per consultare la scheda ICE-R1.</p>
+      <a href="./index.html" class="btn-red">Vai al Login R1-HUB</a>
+    </section>
+
+    <section id="appContent" class="hidden">
+      <div class="quick-bar">
+        <a class="q-btn" href="tel:112">
+          <span class="q-num">112</span>
+          <span class="q-label">Emergenze</span>
+        </a>
+        <a class="q-btn alt" href="tel:116117">
+          <span class="q-num">116.117</span>
+          <span class="q-label">Guardia Medica</span>
+        </a>
+        <a class="q-btn alt" href="tel:0667691">
+          <span class="q-num">06.67691</span>
+          <span class="q-label">Polizia Locale</span>
+        </a>
+      </div>
+
+      <div class="toolbar">
+        <h1>Presidi & Emergenze (Base: Via Calandrelli, 5)</h1>
+        <div id="categoryPills" class="pills"></div>
+      </div>
+
+      <div id="cardsGrid" class="grid"></div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
+    import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyCq9ZiemTK1Xfw8VK14Rompuf2iCu_bJcg",
+      authDomain: "gmc-flash-briefing.firebaseapp.com",
+      projectId: "gmc-flash-briefing",
+      storageBucket: "gmc-flash-briefing.firebasestorage.app",
+      messagingSenderId: "978730957450",
+      appId: "1:978730957450:web:7f9a909a0f324a2e848b73",
+      measurementId: "G-MJM4D7C5XN"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+
+    const PRESIDI = [
+      {
+        cat: "FARMACIE",
+        nome: "Farmacia Trastevere",
+        badge: "H24",
+        badgeClass: "badge-green",
+        indirizzo: "Viale di Trastevere 80H",
+        tel: "065810259",
+        telLabel: "06.5810259",
+        orario: "Aperta H24",
+        maps: "https://maps.app.goo.gl/pJgdJqdY89zVJKmG9"
+      },
+      {
+        cat: "FARMACIE",
+        nome: "Antica Farmacia S. Francesco",
+        badge: "FARMACIA",
+        badgeClass: "",
+        indirizzo: "Viale di Trastevere 64/E",
+        tel: "065812438",
+        telLabel: "06.5812438",
+        orario: "08:00 – 20:30",
+        maps: "https://maps.app.goo.gl/AyjK6sgyavF3vLE37"
+      },
+      {
+        cat: "FARMACIE",
+        nome: "Antica Farmacia S. Maria della Scala",
+        badge: "FARMACIA",
+        badgeClass: "",
+        indirizzo: "Piazza della Scala 23",
+        tel: "06580621",
+        telLabel: "06.580621",
+        orario: "08:30 – 20:00",
+        maps: "https://maps.app.goo.gl/Y7574oQBDJqNrBSP9"
+      },
+      {
+        cat: "OSPEDALI",
+        nome: "Salvator Mundi International Hospital",
+        badge: "PRIVATO",
+        badgeClass: "badge-blue",
+        indirizzo: "Via delle Mura Gianicolensi 67",
+        tel: "06588961",
+        telLabel: "06.588961",
+        orario: "",
+        maps: "https://maps.app.goo.gl/NykEnsGtTB6gP26p9"
+      },
+      {
+        cat: "OSPEDALI",
+        nome: "Ospedale Isola Tiberina",
+        badge: "PUBBLICO",
+        badgeClass: "",
+        indirizzo: "Via di Ponte Quattro Capi 39",
+        tel: "0668371",
+        telLabel: "06.68371",
+        orario: "",
+        maps: "https://maps.app.goo.gl/afdMnzC7p7c95sLB6"
+      },
+      {
+        cat: "OSPEDALI",
+        nome: "San Camillo-Forlanini (PS Generale)",
+        badge: "PRONTO SOCCORSO",
+        badgeClass: "badge-red",
+        indirizzo: "Circonvallazione Gianicolense 87",
+        tel: "0658701",
+        telLabel: "06.58701",
+        orario: "",
+        maps: "https://maps.app.goo.gl/SeGo4gqqC6AzYpHw6"
+      },
+      {
+        cat: "OSPEDALI",
+        nome: "Ospedale Pediatrico Bambino Gesù",
+        badge: "PEDIATRICO",
+        badgeClass: "badge-blue",
+        indirizzo: "Piazza Sant'Onofrio 4",
+        tel: "0668591",
+        telLabel: "06.68591",
+        orario: "",
+        maps: "https://maps.app.goo.gl/ART64YruJ1Yuv8AG7"
+      },
+      {
+        cat: "ANTIVELENI",
+        nome: "Policlinico Umberto I — Centro Anti Veleni",
+        badge: "112 / CAV",
+        badgeClass: "badge-red",
+        indirizzo: "Viale del Policlinico 155",
+        tel: "0649971",
+        telLabel: "06.49971",
+        orario: "",
+        maps: "https://maps.app.goo.gl/chxHPRFPq4HtCp4T6"
+      },
+      {
+        cat: "GUARDIA MEDICA",
+        nome: "Presidio Nuovo Regina Margherita",
+        badge: "116.117",
+        badgeClass: "badge-green",
+        indirizzo: "Via Roma Libera 76",
+        tel: "0660104589",
+        telLabel: "06.60104589",
+        orario: "",
+        maps: "https://maps.app.goo.gl/Js5GrXyYKzq5JjZW8"
+      },
+      {
+        cat: "FORZE DELL'ORDINE",
+        nome: "Stazione Carabinieri Roma Trastevere",
+        badge: "CARABINIERI",
+        badgeClass: "badge-red",
+        indirizzo: "Caserma Podgora — Via Garibaldi 45",
+        tel: "0658596700",
+        telLabel: "06.58596700",
+        orario: "",
+        maps: "https://maps.app.goo.gl/q3x8owfYZQvh8ks3A"
+      },
+      {
+        cat: "FORZE DELL'ORDINE",
+        nome: "Commissariato Trastevere",
+        badge: "POLIZIA DI STATO",
+        badgeClass: "badge-blue",
+        indirizzo: "Via S. Francesco a Ripa 64",
+        tel: "065839141",
+        telLabel: "06.5839141",
+        orario: "",
+        maps: "https://maps.app.goo.gl/jLyBsBDrVVceaNMH9"
+      },
+      {
+        cat: "FORZE DELL'ORDINE",
+        nome: "Polizia Municipale — I Gruppo Centro",
+        badge: "POLIZIA LOCALE",
+        badgeClass: "",
+        indirizzo: "Sede Trastevere — Via di Trastevere 18",
+        tel: "0667693439",
+        telLabel: "06.67693439 / 3441",
+        orario: "",
+        maps: "https://maps.app.goo.gl/7zsvHc4z2chxSFcr8"
+      }
+    ];
+
+    let activeCat = "TUTTI";
+    const authGate = document.getElementById("authGate");
+    const appContent = document.getElementById("appContent");
+    const btnLogout = document.getElementById("btnLogout");
+    const categoryPills = document.getElementById("categoryPills");
+    const cardsGrid = document.getElementById("cardsGrid");
+    const toast = document.getElementById("toast");
+
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.classList.remove("hidden");
+      setTimeout(() => toast.classList.add("hidden"), 2000);
+    }
+
+    function esc(s) {
+      return String(s ?? "")
+        .replace(/&/g, "&")
+        .replace(/</g, "<")
+        .replace(/>/g, ">")
+        .replace(/"/g, """)
+        .replace(/'/g, "'");
+    }
+
+    function renderPills() {
+      const cats = ["TUTTI", ...new Set(PRESIDI.map(p => p.cat))];
+      categoryPills.innerHTML = cats.map(c =>
+        `<button class="pill ${c === activeCat ? "active" : ""}" data-cat="${esc(c)}" type="button">${esc(c)}</button>`
+      ).join("");
+      categoryPills.querySelectorAll(".pill").forEach(btn => {
+        btn.addEventListener("click", () => {
+          activeCat = btn.dataset.cat;
+          renderPills();
+          renderCards();
+        });
+      });
+    }
+
+    function renderCards() {
+      const list = activeCat === "TUTTI" ? PRESIDI : PRESIDI.filter(p => p.cat === activeCat);
+      cardsGrid.innerHTML = list.map(p => `
+        <article class="card">
+          <div>
+            <div class="card-top">
+              <span class="badge ${esc(p.badgeClass)}">${esc(p.badge)}</span>
+              <span style="font-size:10px;color:var(--muted);font-weight:700;letter-spacing:0.04em;">${esc(p.cat)}</span>
+            </div>
+            <h2>${esc(p.nome)}</h2>
+            <div class="meta"><strong>Indirizzo:</strong> ${esc(p.indirizzo)}</div>
+            <div class="meta"><strong>Tel:</strong> ${esc(p.telLabel)}</div>
+            ${p.orario ? `<div class="meta"><strong>Orario:</strong> ${esc(p.orario)}</div>` : ""}
+          </div>
+          <div class="actions">
+            <a class="act-btn" href="tel:${esc(p.tel)}">Chiama</a>
+            <a class="act-btn maps" href="${esc(p.maps)}" target="_blank" rel="noopener noreferrer">Apri Maps ↗</a>
+            <button class="act-btn" data-copy="${esc(p.indirizzo)}" type="button">Copia ind.</button>
+          </div>
+        </article>
+      `).join("");
+
+      cardsGrid.querySelectorAll("[data-copy]").forEach(b => {
+        b.addEventListener("click", async () => {
+          await navigator.clipboard.writeText(b.dataset.copy);
+          showToast("Indirizzo copiato");
+        });
+      });
+    }
+
+    onAuthStateChanged(auth, (user) => {
+      if (user) {
+        authGate.classList.add("hidden");
+        appContent.classList.remove("hidden");
+        btnLogout.classList.remove("hidden");
+        renderPills();
+        renderCards();
+      } else {
+        authGate.classList.remove("hidden");
+        appContent.classList.add("hidden");
+        btnLogout.classList.add("hidden");
+      }
+    });
+
+    btnLogout.addEventListener("click", () => signOut(auth));
+  </script>
+</body>
+</html>
