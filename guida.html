@@ -3,30 +3,33 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Guida Operativa — R1-HUB</title>
+  <title>Guida Operativa — R1-HUB | GMC Defence Services</title>
   <style>
     :root {
       --bg: #1e1e1e;
       --surface: #262626;
-      --border: #333333;
+      --surface-alt: #1a1a1a;
+      --header-bg: #141414;
+      --border: #363636;
       --text: #f5f5f5;
       --muted: #a3a3a3;
       --accent: #ee001f;
+      --alert-bg: #2b1417;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       background: var(--bg);
       color: var(--text);
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      line-height: 1.5;
+      line-height: 1.55;
       min-height: 100vh;
     }
     header {
       position: sticky;
       top: 0;
-      z-index: 20;
+      z-index: 30;
       height: 64px;
-      background: #141414;
+      background: var(--header-bg);
       border-bottom: 1px solid var(--border);
       padding: 0 16px;
     }
@@ -39,36 +42,102 @@
       justify-content: space-between;
       gap: 12px;
     }
-    .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--text); }
-    .brand img { height: 32px; width: auto; display: block; }
-    .brand-title { font-size: 14px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
+    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--text); }
+    .brand img { height: 30px; width: auto; display: block; }
+    .brand-title { font-size: 13px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
     .back-btn {
       color: var(--text);
       text-decoration: none;
-      font-size: 13px;
+      font-size: 12px;
       font-weight: 600;
       padding: 7px 12px;
       border: 1px solid var(--border);
       border-radius: 6px;
       background: var(--surface);
     }
+    .back-btn:hover { background: #303030; }
+
     main {
       max-width: 1000px;
       margin: 0 auto;
-      padding: 24px 16px 48px;
+      padding: 24px 16px 56px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
     }
+
+    /* BANNER ATTENZIONE / NDA */
+    .alert-banner {
+      background: var(--alert-bg);
+      border: 1px solid var(--accent);
+      border-left: 5px solid var(--accent);
+      border-radius: 10px;
+      padding: 18px 20px;
+    }
+    .alert-tag {
+      display: inline-block;
+      background: var(--accent);
+      color: #fff;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 3px 8px;
+      border-radius: 4px;
+      margin-bottom: 10px;
+    }
+    .alert-banner h1 { font-size: 18px; margin-bottom: 8px; color: #fff; }
+    .alert-banner p { font-size: 13px; color: #f1d4d7; margin-bottom: 8px; }
+    .alert-banner ul { padding-left: 18px; display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: #f8e3e5; }
+
+    /* SEZIONI GUIDA */
     .panel {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-left: 3px solid var(--accent);
+      border-left: 4px solid var(--accent);
       border-radius: 10px;
       padding: 20px;
     }
-    h1 { font-size: 20px; margin-bottom: 8px; }
-    p { color: var(--muted); font-size: 14px; }
+    .panel-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    .panel h2 { font-size: 17px; font-weight: 700; }
+    .badge {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 3px 7px;
+      border-radius: 4px;
+      background: #333;
+      color: #e5e5e5;
+    }
+    .badge-red { background: var(--accent); color: #fff; }
+    .panel p { font-size: 14px; color: var(--muted); margin-bottom: 10px; }
+    .panel ul {
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 13px;
+      color: #d4d4d4;
+    }
+    .meta-footer {
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+      padding-top: 8px;
+    }
+
     @media (min-width: 768px) {
-      h1 { font-size: 22px; }
-      p { font-size: 15px; }
+      .alert-banner h1 { font-size: 20px; }
+      .panel h2 { font-size: 19px; }
+      .panel p, .panel ul, .alert-banner ul { font-size: 14px; }
     }
   </style>
 </head>
@@ -82,11 +151,93 @@
       <a href="./index.html" class="back-btn">← R1 Hub</a>
     </div>
   </header>
+
   <main>
-    <section class="panel">
-      <h1>Guida Operativa R1-HUB</h1>
-      <p>Sezione in preparazione. Verrà completata al termine dell'integrazione dei moduli Master Contacts List, Credenziali & Impianti R1 e Family Call Signs.</p>
+    <!-- BANNER OBBLIGATORIO DI RISERVATEZZA E NON DIVULGAZIONE -->
+    <section class="alert-banner" role="alert">
+      <span class="alert-tag">Attenzione · Materiale Altamente Riservato</span>
+      <h1>Obbligo di Riservatezza e Non Divulgazione (NDA)</h1>
+      <p>Tutte le informazioni contenute in <strong>ROMEO 1 — HUB (R1-HUB)</strong> sono strettamente confidenziali e riservate esclusivamente al personale autorizzato in servizio.</p>
+      <ul>
+        <li><strong>Divieto di divulgazione:</strong> è tassativamente vietato comunicare, trascrivere o condividere dati, nominativi, call sign, recapiti o credenziali con terzi non autorizzati.</li>
+        <li><strong>Divieto di foto e screenshot:</strong> è vietato fotografare lo schermo, effettuare screenshot, registrazioni video o salvare copie non autorizzate su dispositivi personali.</li>
+        <li><strong>Divieto di pubblicazione online/social:</strong> nessun riferimento a luoghi, spostamenti, ospiti, family call sign o procedure interne può essere condiviso su app di messaggistica esterne o social media.</li>
+        <li><strong>Disconnessione obbligatoria:</strong> al termine della consultazione o del turno, cliccare sempre su <strong>Esci</strong> su postazioni e dispositivi condivisi.</li>
+        <li><strong>Segnalazione incidenti:</strong> in caso di smarrimento del dispositivo o sospetta compromissione di account/password, avvisare immediatamente il Supervisore GMC Defence.</li>
+      </ul>
     </section>
+
+    <!-- 1. MASTER CONTACTS LIST -->
+    <section class="panel">
+      <div class="panel-head">
+        <h2>1. Master Contacts List</h2>
+        <span class="badge badge-red">r1_contacts</span>
+      </div>
+      <p>Rubrica operativa centralizzata per il dispositivo di sicurezza Romeo 1 (<strong>58 contatti</strong> in 6 categorie).</p>
+      <ul>
+        <li><strong>Categorie disponibili:</strong> GMC Defence, CPO / Sicurezza Principali, Staff Residenza, Management / PA, Fornitori / Manutenzione, Altri Contatti.</li>
+        <li><strong>Azioni rapide:</strong> ricerca istantanea, filtri per reparto e pulsanti diretti <em>Chiama</em>, <em>WhatsApp</em>, <em>Email</em> e <em>Copia</em>.</li>
+        <li><strong>Aggiornamento dati:</strong> supporto completo alla creazione, modifica ed eliminazione dei record direttamente dal portale.</li>
+      </ul>
+    </section>
+
+    <!-- 2. CREDENZIALI & IMPIANTI R1 -->
+    <section class="panel">
+      <div class="panel-head">
+        <h2>2. Credenziali & Impianti R1</h2>
+        <span class="badge badge-red">r1_credentials</span>
+      </div>
+      <p>Archivio protetto per gli accessi tecnici, software, dispositivi e impianti di sicurezza della residenza (<strong>12 servizi</strong> in 4 categorie).</p>
+      <ul>
+        <li><strong>Categorie disponibili:</strong> Email / Cloud / Account, Dispositivi / PC / Stampante, Videosorveglianza / TVCC, Sicurezza Fisica / Allarmi.</li>
+        <li><strong>Sicurezza visualizzazione:</strong> le password sono mascherate di default; utilizzare <em>Mostra/Nascondi</em> o <em>Copia</em> solo per il tempo strettamente necessario.</li>
+        <li><strong>Link diretti:</strong> ove disponibile, il pulsante <em>Apri Portale</em> apre la pagina web o l'interfaccia locale dell'impianto.</li>
+      </ul>
+    </section>
+
+    <!-- 3. FAMILY CALL SIGNS -->
+    <section class="panel">
+      <div class="panel-head">
+        <h2>3. Family Call Signs</h2>
+        <span class="badge badge-red">r1_callsigns</span>
+      </div>
+      <p>Elenco riservato dei soprannomi operativi assegnati alla famiglia e alle figure chiave della commessa (<strong>9 profili</strong>).</p>
+      <ul>
+        <li><strong>Contenuto schede:</strong> call sign identificativo, ruolo/relazione, team di sicurezza assegnato, staff dedicato e note operative essenziali.</li>
+        <li><strong>Uso in servizio:</strong> utilizzare sempre i call sign nelle comunicazioni radio e nei report operativi per garantire discrezione e continuità di riservatezza.</li>
+      </ul>
+    </section>
+
+    <!-- 4. ICE-R1 (EMERGENZE) -->
+    <section class="panel">
+      <div class="panel-head">
+        <h2>4. ICE-R1 — Emergenze</h2>
+        <span class="badge">Statica · Accesso Autenticato</span>
+      </div>
+      <p>Modulo rapido di pronto intervento con base di riferimento <strong>Via Calandrelli, 5</strong> (<strong>12 presidi</strong> essenziali).</p>
+      <ul>
+        <li><strong>Banner Quick Call:</strong> chiamata diretta in un tap a <strong>112</strong> (Emergenze), <strong>116.117</strong> (Guardia Medica) e <strong>06.67691</strong> (Polizia Locale).</li>
+        <li><strong>Strutture mappate:</strong> Farmacie (inclusa H24), Ospedali (Pubblici, Privati e Pediatrico), Centro Anti Veleni, Guardia Medica e Forze dell'Ordine.</li>
+        <li><strong>Navigazione rapida:</strong> pulsanti <em>Chiama</em>, <em>Apri Maps</em> (percorso diretto) e <em>Copia indirizzo</em>.</li>
+      </ul>
+    </section>
+
+    <!-- 5. SICUREZZA & SUPPORTO TECNICO -->
+    <section class="panel">
+      <div class="panel-head">
+        <h2>5. Sicurezza della Sessione & Supporto</h2>
+        <span class="badge">Info</span>
+      </div>
+      <p>L'intero ecosistema <strong>R1-HUB</strong> è protetto da autenticazione Firebase con persistenza di sessione limitata alla scheda aperta: chiudendo il browser l'accesso decade automaticamente.</p>
+      <ul>
+        <li><strong>Problemi tecnici sulla piattaforma:</strong> utilizzare la card <em>Assistenza Tecnica Piattaforma</em> in fondo alla Home Page (WhatsApp o Email verso il supporto GMC Defence).</li>
+        <li><strong>Urgenze operative di servizio:</strong> non utilizzare il supporto tecnico, ma contattare direttamente il Supervisore di riferimento.</li>
+      </ul>
+    </section>
+
+    <div class="meta-footer">
+      GMC Defence Services S.r.l. · ROMEO 1 — HUB · Versione Guida: 23/12/2026
+    </div>
   </main>
 </body>
 </html>
